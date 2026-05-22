@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MUArtist Hub — Appointment System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <div class="brand" onclick="go('home')">
+    <div class="brand-icon">💋</div>
+    <div>
+      <div class="brand-text">MUA<span>rtist</span> Hub</div>
+      <div class="brand-sub">Appointment System</div>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<div class="toast" id="toast"><span id="ti"></span><span id="tm"></span></div>
+
+<div class="overlay" id="auth-overlay">
+  <div class="role-login-card">
+    <button class="login-close" onclick="closeAuth()">✕</button>
+    <div class="login-avatar">👤</div>
+    <h3>Login Into Your Account</h3>
+    <p class="login-sub">Client, Artist, and Admin use one login page. The system opens the correct dashboard based on role.</p>
+    <div class="fg login-field"><label>✉ Username or Email</label><input id="login-user" placeholder="Enter username or email"></div>
+    <div class="fg login-field"><label>🔒 Password</label><input id="login-pass" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')loginUser()"></div>
+    <div class="login-err" id="auth-err"></div>
+    <button class="btn-login-main" onclick="loginUser()">Login</button>
+    <div class="login-links"><button onclick="showRegister()">Create Account</button><span>OR</span><button onclick="forgotPassword()">Forgot Password</button></div>
+    <div class="login-hint">Demo: client / client123 · mia / mia123 · admin / admin123</div>
+  </div>
+</div>
+
+<div class="overlay" id="register-overlay">
+  <div class="role-login-card">
+    <button class="login-close" onclick="closeRegister()">✕</button>
+    <div class="login-avatar">✨</div>
+    <h3>Create Client Account</h3>
+    <p class="login-sub">Client registration only. Artist and Admin accounts are controlled by the administrator.</p>
+    <div class="fg login-field"><label>Full Name</label><input id="reg-name" placeholder="Enter full name"></div>
+    <div class="fg login-field"><label>Email</label><input id="reg-email" placeholder="Enter email"></div>
+    <div class="fg login-field"><label>Username</label><input id="reg-user" placeholder="Choose username"></div>
+    <div class="fg login-field"><label>Password</label><input id="reg-pass" type="password" placeholder="Create password"></div>
+    <div class="login-err" id="reg-err"></div>
+    <button class="btn-login-main" onclick="registerClient()">Create Account</button>
+    <div class="login-links"><button onclick="backToLogin()">Already have an account? Login</button></div>
+  </div>
+</div>
+
+<div class="page on" id="page-home">
+  <section class="hero">
+    <div class="hero-orb1"></div><div class="hero-orb2"></div>
+    <div class="hero-tag">💋 Premium Make-Up Artistry</div>
+    <h1>Where Beauty<br><em>Meets Mastery.</em></h1>
+    <p>Meet our professional artists, discover their specialties, and explore make-up offers made for every occasion.</p>
+    <div class="landing-book-center"><button class="landing-book-btn" onclick="go('book')">Book Appointment</button></div>
+  </section>
+  <section class="wrap">
+    <div class="sec-hd"><div class="sec-title">Professional Artists</div><div class="sec-sub">Artist profiles with profession and motivational quotes</div></div>
+    <div class="artist-showcase" id="artist-showcase"></div>
+    <div class="sec-hd mt"><div class="sec-title">Make-Up Offers</div><div class="sec-sub">Featured packages available for booking</div></div>
+    <div class="offer-grid" id="offer-grid"></div>
+  </section>
+</div>
+
+<div class="page" id="page-book">
+  <section class="hero compact-hero">
+    <div class="hero-tag">📅 Booking Appointment</div>
+    <h1>Reserve Your<br><em>Beauty Session.</em></h1>
+    <p>Clients must register/login first before confirming a booking.</p>
+  </section>
+  <div class="wrap">
+    <div class="book-layout">
+      <div>
+        <div class="sec-hd"><div class="sec-title">Choose a Service</div><div class="sec-sub">Select the look you want</div></div>
+        <div class="svc-grid" id="svc-grid"></div>
+
+        <div class="sec-hd"><div class="sec-title">Select Your Artist</div><div class="sec-sub">Only compatible artists are available</div></div>
+        <div class="artist-row" id="artist-row"></div>
+
+        <div class="sec-hd"><div class="sec-title">Date & Time</div><div class="sec-sub">Booked times are blocked automatically</div></div>
+        <div class="frow"><div class="fg"><label>Date</label><input type="date" id="appt-date" onchange="renderSlots()"></div><div></div></div>
+        <div class="fg"><label>Available Slots</label><div id="slots-area"><div class="slots-hint">Select service, artist, and date first.</div></div></div>
+
+        <div class="sec-hd mt"><div class="sec-title">Your Details</div><div class="sec-sub">Fill in contact information</div></div>
+        <div class="frow"><div class="fg"><label>Full Name</label><input id="cn" placeholder="e.g. Sofia Reyes"></div><div class="fg"><label>Phone Number</label><input id="cp" placeholder="09XX XXX XXXX"></div></div>
+        <div class="fg"><label>Email</label><input id="ce" placeholder="your@email.com"></div>
+        <div class="fg"><label>Event / Occasion</label><input id="ev" placeholder="Wedding, Debut, Photoshoot..."></div>
+        <div class="fg"><label>Special Requests</label><textarea id="nr" placeholder="Skin concerns, reference photos, allergies..."></textarea></div>
+      </div>
+      <aside class="sidebar">
+        <div class="sb-head">✦ Booking Summary</div>
+        <div id="sum-body"><div class="empty-sb">Your selections will appear here</div></div>
+        <hr class="sb-div">
+        <div class="sb-total"><span class="tl">Total</span><span class="ta" id="sum-total">—</span></div>
+        <button class="btn-book" onclick="bookNow()">Confirm Booking</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+
+<div class="page" id="page-client">
+  <div class="wrap">
+    <div class="dash-hero">
+      <div>
+        <div class="role-label">Client Appointment Page</div>
+        <h2 id="client-name">Welcome</h2>
+        <p>Your booking receipts and appointment records are shown here. You can re-book the same service anytime.</p>
+      </div>
+      <button class="landing-book-btn" onclick="go('book')">Book New Appointment</button>
+    </div>
+
+    <div class="stats-row" id="client-stats"></div>
+
+    <div class="sec-hd">
+      <div class="sec-title">My Booking Receipts</div>
+      <div class="sec-sub">Each receipt shows your service, artist, schedule, fee, and booking status</div>
+    </div>
+
+    <div class="receipt-grid" id="client-receipts"></div>
+  </div>
+</div>
+
+<div class="page" id="page-artist">
+  <div class="wrap">
+    <div class="dash-hero"><div><div class="role-label">Artist Dashboard</div><h2 id="artist-name">Welcome Artist</h2><p id="artist-role"></p></div><div class="big-ava" id="artist-ava">💄</div></div>
+    <div class="stats-row" id="artist-stats"></div>
+    <div class="sec-hd"><div class="sec-title">Assigned Clients</div><div class="sec-sub">Your schedule and appointments</div></div>
+    <div class="table-wrap"><table><thead><tr><th>Client</th><th>Service</th><th>Event</th><th>Date & Time</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead><tbody id="artist-tbody"></tbody></table></div>
+  </div>
+</div>
+
+<div class="page" id="page-admin">
+  <div class="wrap">
+    <div class="admin-hero">
+      <div><div class="role-label">Admin Dashboard</div><h2>System Management</h2><p>Appointments, schedule, artist performance, and revenue overview.</p></div>
+      <div class="admin-menu">
+        <button onclick="adminSection('appointments')">Appointments</button>
+        <button onclick="adminSection('schedule')">Schedule</button>
+        <button onclick="adminSection('artists')">Artist Dashboard</button>
+        <button onclick="adminSection('revenue')">Revenue</button>
+      </div>
+    </div>
+    <div class="stats-row" id="admin-stats"></div>
+
+    <section id="admin-appointments" class="admin-section">
+      <div class="sec-hd"><div class="sec-title">Appointments</div><div class="sec-sub">Manage all bookings</div></div>
+      <div class="table-wrap"><table><thead><tr><th>Client</th><th>Service</th><th>Artist</th><th>Event</th><th>Date & Time</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead><tbody id="admin-tbody"></tbody></table></div>
+    </section>
+
+    <section id="admin-schedule" class="admin-section hidden">
+      <div class="sec-hd"><div class="sec-title">Schedule</div><div class="sec-sub">All confirmed/completed appointments by time</div></div>
+      <div id="schedule-list" class="schedule-list"></div>
+    </section>
+
+    <section id="admin-artists" class="admin-section hidden">
+      <div class="sec-hd"><div class="sec-title">Artist Dashboard</div><div class="sec-sub">Performance by artist</div></div>
+      <div id="admin-artists-list" class="ar-list"></div>
+    </section>
+
+    <section id="admin-revenue" class="admin-section hidden">
+      <div class="sec-hd"><div class="sec-title">Revenue</div><div class="sec-sub">Gross and studio share</div></div>
+      <div id="revenue-box" class="revenue-box"></div>
+    </section>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

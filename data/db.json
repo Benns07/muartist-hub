@@ -1,0 +1,239 @@
+{
+  "users": [
+    {
+      "id": "user_1",
+      "name": "Demo Client",
+      "email": "client@email.com",
+      "username": "client",
+      "role": "client",
+      "passwordHash": "x",
+      "passwordPlain": "client123"
+    },
+    {
+      "id": "artist_user_mia",
+      "name": "Mia Santos",
+      "username": "mia",
+      "role": "artist",
+      "artistId": "mia",
+      "passwordHash": "x",
+      "passwordPlain": "mia123"
+    },
+    {
+      "id": "artist_user_claire",
+      "name": "Claire Lim",
+      "username": "claire",
+      "role": "artist",
+      "artistId": "claire",
+      "passwordHash": "x",
+      "passwordPlain": "claire123"
+    },
+    {
+      "id": "artist_user_pia",
+      "name": "Pia Reyes",
+      "username": "pia",
+      "role": "artist",
+      "artistId": "pia",
+      "passwordHash": "x",
+      "passwordPlain": "pia123"
+    },
+    {
+      "id": "artist_user_sam",
+      "name": "Sam Torres",
+      "username": "sam",
+      "role": "artist",
+      "artistId": "sam",
+      "passwordHash": "x",
+      "passwordPlain": "sam123"
+    },
+    {
+      "id": "admin_1",
+      "name": "Studio Admin",
+      "username": "admin",
+      "role": "admin",
+      "passwordHash": "x",
+      "passwordPlain": "admin123"
+    }
+  ],
+  "services": [
+    {
+      "id": "bridal",
+      "name": "Bridal Glam",
+      "icon": "👰",
+      "desc": "Full bridal look with lashes and airbrush",
+      "dur": 180,
+      "price": 4500
+    },
+    {
+      "id": "debut",
+      "name": "Debut Glam",
+      "icon": "🌹",
+      "desc": "Elegant 18th birthday make-up",
+      "dur": 150,
+      "price": 3500
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial Look",
+      "icon": "📸",
+      "desc": "Bold artistic make-up for shoots and fashion",
+      "dur": 120,
+      "price": 3000
+    },
+    {
+      "id": "soft_glam",
+      "name": "Soft Glam",
+      "icon": "✨",
+      "desc": "Everyday to date-night polished look",
+      "dur": 90,
+      "price": 2000
+    },
+    {
+      "id": "natural",
+      "name": "Natural Glow",
+      "icon": "🌿",
+      "desc": "Fresh skin-forward finish",
+      "dur": 60,
+      "price": 1200
+    },
+    {
+      "id": "sfx",
+      "name": "SFX / Creative",
+      "icon": "🎭",
+      "desc": "Special effects and creative artistry",
+      "dur": 150,
+      "price": 3800
+    },
+    {
+      "id": "touch_up",
+      "name": "Touch-Up",
+      "icon": "💋",
+      "desc": "Quick refresh for events and parties",
+      "dur": 45,
+      "price": 800
+    },
+    {
+      "id": "party_glam",
+      "name": "Party Glam",
+      "icon": "🥂",
+      "desc": "Bold evening look for celebrations",
+      "dur": 90,
+      "price": 2200
+    }
+  ],
+  "artists": [
+    {
+      "id": "mia",
+      "name": "Mia Santos",
+      "avatar": "💄",
+      "role": "Lead MUA",
+      "specs": [
+        "bridal",
+        "debut",
+        "editorial",
+        "soft_glam"
+      ],
+      "start": 8,
+      "end": 18,
+      "pct": 60,
+      "quote": "Every brush stroke should help a client feel confident and unforgettable."
+    },
+    {
+      "id": "claire",
+      "name": "Claire Lim",
+      "avatar": "🎨",
+      "role": "Creative Director",
+      "specs": [
+        "editorial",
+        "sfx",
+        "party_glam",
+        "natural"
+      ],
+      "start": 9,
+      "end": 19,
+      "pct": 65,
+      "quote": "Creativity turns make-up into art, and art turns every face into a story."
+    },
+    {
+      "id": "pia",
+      "name": "Pia Reyes",
+      "avatar": "👑",
+      "role": "Bridal Specialist",
+      "specs": [
+        "bridal",
+        "debut",
+        "soft_glam",
+        "touch_up"
+      ],
+      "start": 8,
+      "end": 17,
+      "pct": 60,
+      "quote": "Bridal beauty highlights your happiest self."
+    },
+    {
+      "id": "sam",
+      "name": "Sam Torres",
+      "avatar": "✨",
+      "role": "Glam Artist",
+      "specs": [
+        "soft_glam",
+        "natural",
+        "party_glam",
+        "touch_up"
+      ],
+      "start": 10,
+      "end": 20,
+      "pct": 55,
+      "quote": "Glow with purpose. Confidence is the best finish."
+    }
+  ],
+  "appointments": [
+    {
+      "id": "appt_1779337618080",
+      "clientId": "user_1",
+      "name": "jasdj",
+      "phone": "09164654654",
+      "email": "das",
+      "event": "dasdw",
+      "notes": "",
+      "svcId": "debut",
+      "artistId": "pia",
+      "date": "2026-05-21",
+      "start": "12:30",
+      "end": "15:00",
+      "status": "completed",
+      "createdAt": "2026-05-21T04:26:58.080Z"
+    },
+    {
+      "id": "appt_demo_1",
+      "clientId": "user_1",
+      "name": "Sofia Cruz",
+      "phone": "09171110001",
+      "email": "sofia@email.com",
+      "event": "Wedding",
+      "notes": "No heavy fragrance",
+      "svcId": "bridal",
+      "artistId": "mia",
+      "date": "2026-05-21",
+      "start": "08:00",
+      "end": "11:00",
+      "status": "completed",
+      "createdAt": "2026-05-21T08:00:00.000Z"
+    },
+    {
+      "id": "appt_demo_2",
+      "clientId": "user_1",
+      "name": "Nina Tan",
+      "phone": "09171110004",
+      "email": "",
+      "event": "Birthday",
+      "notes": "",
+      "svcId": "party_glam",
+      "artistId": "sam",
+      "date": "2026-05-21",
+      "start": "13:00",
+      "end": "14:30",
+      "status": "completed",
+      "createdAt": "2026-05-21T08:10:00.000Z"
+    }
+  ]
+}
